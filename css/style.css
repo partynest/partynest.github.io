@@ -570,3 +570,11 @@ footer { border-top: 1px solid var(--line); padding: 24px 0; color: #8d838b; fon
   .post-cover { height: 220px; border-radius: 18px; }
   .post-body { font-size: 15px; }
 }
+.categories.occasion-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.categories.occasion-cards > .category:nth-child(n) {
+  grid-column: auto;
+  grid-row: auto;
+}
