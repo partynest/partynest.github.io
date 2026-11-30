@@ -168,6 +168,15 @@ main { padding-top: 78px; }
 .section-head p, .page-heading p { color: var(--muted); margin: 7px 0 0; }
 .text-link { border: 0; background: none; color: #c8738b; font-weight: 700; }
 .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.categories > .category:nth-child(4) {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.categories > .category:nth-child(5) {
+  grid-row: 2;
+  grid-column: 3;
+}
 .category {
   border: 1px solid var(--line);
   border-radius: 20px;
