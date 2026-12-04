@@ -1,0 +1,44 @@
+/* PartyNest: menu dropdown + service card grid (loaded after extra.css) */
+/* ---- Decorations dropdown (mega menu) ---- */
+.nav { position: relative; }
+.nav-dd { position: relative; display: flex; align-items: center; }
+.nav-dd-toggle { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: #635a65; cursor: pointer; white-space: nowrap; transition: color .2s; }
+.nav-dd-toggle:hover, .nav-dd-toggle.active, .nav-dd.open .nav-dd-toggle { color: #cc738a; }
+.nav-dd .chev { transition: transform .2s; }
+.nav-dd.open .chev { transform: rotate(180deg); }
+.nav-dd-menu { display: none; position: absolute; left: 50%; top: calc(100% + 29px); transform: translateX(-50%); width: 640px; max-width: calc(100vw - 24px); background: #f3f4f6; border-radius: 0 0 16px 16px; box-shadow: 0 22px 44px rgba(32,24,36,.16); padding: 8px 18px 10px; column-count: 2; column-gap: 28px; z-index: 30; }
+.nav-dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -29px; height: 29px; }
+.navlinks .nav-dd-menu a { display: block; padding: 15px 6px; font-size: 15px; font-weight: 500; color: #2d3340; border-bottom: 1px solid #d6d9df; white-space: normal; break-inside: avoid; }
+.navlinks .nav-dd-menu a:hover, .navlinks .nav-dd-menu a.active { color: #cc738a; }
+.nav-dd.open .nav-dd-menu { display: block; }
+@media (hover: hover) and (min-width: 641px) {
+  .nav-dd:hover .nav-dd-menu { display: block; }
+  .nav-dd:hover .nav-dd-toggle { color: #cc738a; }
+  .nav-dd:hover .chev { transform: rotate(180deg); }
+}
+.footer-links { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 640px) {
+  .navlinks.show { max-height: calc(100vh - 70px); overflow-y: auto; }
+  .nav-dd { display: block; width: 100%; }
+  .nav-dd-toggle { width: 100%; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid #f5eeee; }
+  .nav-dd-menu { position: static; transform: none; width: auto; max-width: none; box-shadow: none; background: #faf6f4; border-radius: 12px; column-count: 1; padding: 2px 14px; margin: 8px 0 4px; }
+  .nav-dd-menu::before { display: none; }
+  .navlinks .nav-dd-menu a { padding: 12px 2px; font-size: 14px; }
+  .navlinks .nav-dd-menu a:last-child { border: 0; }
+}
+
+/* ---- Card grid for service pages (works for any number of cards) ---- */
+.categories.cards-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+.categories.cards-grid > .category,
+.categories.cards-grid > .category:nth-child(4),
+.categories.cards-grid > .category:nth-child(5) { grid-row: auto; grid-column: auto; min-width: 0; }
+.categories.cards-grid .category strong { font-size: 14px; }
+.categories.cards-grid .category small { font-size: 12px; }
+@media (max-width: 900px) { .categories.cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .categories.cards-grid { grid-template-columns: 1fr; gap: 10px; }
+  .categories.cards-grid .category { padding: 14px 14px; gap: 12px; }
+  .categories.cards-grid .cat-icon { width: 46px; height: 46px; font-size: 23px; }
+  .categories.cards-grid .category strong { font-size: 14px; }
+  .categories.cards-grid .category small { font-size: 12px; }
+}
