@@ -20,14 +20,22 @@
       '<div class="pn-field"><label for="pnNeed">What do you need? *</label>' +
         '<select id="pnNeed" name="looking_for" required>' +
           '<option value="">Choose one</option>' +
-          '<option>Birthday Decor</option>' +
+          '<option>Birthday Decoration at Home</option>' +
+          '<option>Wedding Decoration</option>' +
+          '<option>Balloon Arch Decoration</option>' +
+          '<option>Custom Name Banner</option>' +
+          '<option>Baby Welcome Decoration</option>' +
+          '<option>Engagement Decoration</option>' +
+          '<option>Anniversary Decoration</option>' +
+          '<option>Birthday Decoration Items</option>' +
           '<option>Custom Name Items</option>' +
           '<option>Gift Hamper</option>' +
+          '<option>Balloons in Bulk</option>' +
           '<option>Other</option>' +
         '</select></div>' +
       '<div class="pn-field"><label for="pnDate">Party date (optional)</label>' +
         '<input id="pnDate" name="party_date" type="date"></div>' +
-      '<div class="pn-field"><label for="pnArea">Delivery area *</label>' +
+      '<div class="pn-field"><label for="pnArea">Your area *</label>' +
         '<select id="pnArea" name="delivery_area" required>' +
           '<option value="">Choose your area</option>' +
           '<option>Delhi</option><option>Noida</option><option>Gurgaon</option>' +
@@ -150,7 +158,7 @@
         return;
       }
       if (!need) { showError("Please choose what you need."); form.elements["looking_for"].focus(); return; }
-      if (!area) { showError("Please choose your delivery area."); form.elements["delivery_area"].focus(); return; }
+      if (!area) { showError("Please choose your area."); form.elements["delivery_area"].focus(); return; }
 
       var data = {
         access_key: ACCESS_KEY,
